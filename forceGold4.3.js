@@ -64,7 +64,7 @@ if (typeof $response === "undefined" || $response === null) {
   var RDMS = Date.now();
   var TXID = "2100001108724193";
 
-  obj.Attention = "Bản quyền cấu hình Locket Gold 15s thuộc về Nguyễn Ngọc Anh Tú (z3rokaze) - https://github.com/K4Z3X0R/NguyenNgocAnhTu";
+  obj.Attention = "Bản quyền cấu hình Locket Gold 15s thuộc về Lee Quang Thắng";
 
     // ============================================================
 
