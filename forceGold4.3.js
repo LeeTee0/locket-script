@@ -55,8 +55,8 @@
   // ============================================================
   // HẰNG SỐ GOLD (dùng chung cho cả 2 nhánh)
   // ============================================================
-  var EXP = "2099-12-31T10:10:14Z";
-  var PUR = "2005-07-18T10:10:14Z";
+  var EXP = "2026-12-31T10:10:14Z";
+  var PUR = "2026-12-14T10:10:14Z";
   var MGMT = "https://apps.apple.com/account/subscriptions";
   var RDMS = Date.now();
   var TXID = "2100001108724193";
