@@ -1,11 +1,21 @@
-var h = $response ? ($response.headers || {}) : ($request.headers || {});
-var host = ($request.url || "").split("/")[2] || "";
-var ct = h["Content-Type"] || h["content-type"] || "-";
-var body = $response ? ($response.body || "") : "";
-var head = body.slice(0, 120).replace(/\n/g, " ");
-$notification.post(
-  (($response ? "RES" + $response.status : "REQ") + " ct=" + ct + " " + host).slice(0, 90),
-  ($request.url || "").slice(0, 100),
-  "len=" + body.length + " | " + head
-);
-$done({});
+var u = $request.url || "";
+var p = u.split("/").slice(3).join("/");
+
+if (!$response) {
+  $notification.post("REQ", p.slice(0, 110), u.split("/")[2]);
+  $done({});
+} else {
+  var o = {};
+  try { o = JSON.parse($response.body || ""); } catch (e) {}
+  var keys = Object.keys(o).join(",");
+  var sub = JSON.stringify(
+    o.subscription || o.subscriptions || o.is_gold || o.gold ||
+    o.subscription_status || o.is_premium || "-"
+  );
+  $notification.post(
+    ("RES" + $response.status + " " + p).slice(0, 60),
+    keys.slice(0, 120),
+    sub.slice(0, 220)
+  );
+  $done({});
+}
